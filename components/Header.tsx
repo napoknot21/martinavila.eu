@@ -10,6 +10,8 @@ import { useLenis } from './motion/SmoothScroll';
 
 // Routes (without locale prefix) whose first section is navy.
 const DARK_TOP_ROUTES = ['/', '/about'];
+// Of those, routes that open on a photo: the header stays transparent at the top.
+const PHOTO_TOP_ROUTES = ['/about'];
 
 export interface HeaderCopy {
   nav: Content['nav'];
@@ -151,7 +153,11 @@ export function Header({ copy: t }: { copy: HeaderCopy }) {
             ? dark
               ? 'border-line bg-ink'
               : 'border-rule bg-paper'
-            : 'border-transparent bg-transparent'
+            : dark && !PHOTO_TOP_ROUTES.includes(path)
+              ? // Over plain navy, a navy fill looks the same and gives the white
+                // logo a real background (contrast checks, Lighthouse).
+                'border-transparent bg-ink'
+              : 'border-transparent bg-transparent'
       }`}
       style={{ height: 'var(--header-h)' }}
     >
@@ -164,31 +170,34 @@ export function Header({ copy: t }: { copy: HeaderCopy }) {
           <Logo variant="lockup" tone={onInk ? 'dark' : 'light'} />
         </AnchorLink>
 
-        <nav aria-label={t.a11y.mainNav} className="hidden md:block">
-          <ul className="flex items-center gap-8 text-[0.9375rem] font-medium">
-            {links.map((link) => (
-              <li key={link.href}>
+        <div className="hidden items-center gap-8 md:flex">
+          <nav aria-label={t.a11y.mainNav}>
+            <ul className="flex items-center gap-8 text-[0.9375rem] font-medium">
+              {links.map((link) => (
+                <li key={link.href}>
+                  <AnchorLink
+                    href={lp(link.href)}
+                    aria-current={isActive(link.href) ? 'page' : undefined}
+                    className="relative py-2 text-fg transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=page]:after:scale-x-100"
+                  >
+                    {link.label}
+                  </AnchorLink>
+                </li>
+              ))}
+              <li>
                 <AnchorLink
-                  href={lp(link.href)}
-                  aria-current={isActive(link.href) ? 'page' : undefined}
-                  className="relative py-2 text-fg transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=page]:after:scale-x-100"
+                  href={lp(t.nav.contact.href)}
+                  aria-current={isActive(t.nav.contact.href) ? 'page' : undefined}
+                  className="btn btn-sm text-fg"
                 >
-                  {link.label}
+                  {t.nav.contact.label}
                 </AnchorLink>
               </li>
-            ))}
-            <li>
-              <AnchorLink
-                href={lp(t.nav.contact.href)}
-                aria-current={isActive(t.nav.contact.href) ? 'page' : undefined}
-                className="btn btn-sm text-fg"
-              >
-                {t.nav.contact.label}
-              </AnchorLink>
-            </li>
-            <li className="border-l border-line pl-6">{languages}</li>
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+          {/* Language switcher: its own list, outside the main navigation. */}
+          <div className="border-l border-line pl-6">{languages}</div>
+        </div>
 
         <button
           ref={toggleRef}

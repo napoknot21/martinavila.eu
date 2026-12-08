@@ -3,10 +3,17 @@ import { CountDown } from '@/components/motion/CountDown';
 import { Reveal } from '@/components/motion/Reveal';
 import { ScrubDraw } from '@/components/motion/ScrubDraw';
 import { SectionLabel } from '@/components/SectionLabel';
+import { Testimonial } from '@/components/Testimonial';
 import { getContent } from '@/content';
 import type { Locale } from '@/lib/i18n';
+import { ClientLogos } from './ClientLogos';
 
-/** Scene 7, § 05: one large case study (Heroics Capital) and two short ones. No screenshots. */
+/**
+ * Scene 7, § 05: one large case study (Heroics Capital) and two shorter ones
+ * with the same rows (Client, Problem, Built, Result, Stack; empty rows are
+ * hidden). Testimonials and client logos render only once provided.
+ * No screenshots.
+ */
 export function SelectedWork({ locale }: { locale: Locale }) {
   const t = getContent(locale);
   const w = t.home.work;
@@ -57,6 +64,7 @@ export function SelectedWork({ locale }: { locale: Locale }) {
                 <dd className="label text-ink">{c.stack}</dd>
               </div>
             </dl>
+            <Testimonial testimonial={c.testimonial} className="mt-10" />
           </div>
 
           <ScrubDraw className="col-span-12 self-center lg:col-span-5 lg:col-start-8">
@@ -72,10 +80,30 @@ export function SelectedWork({ locale }: { locale: Locale }) {
             >
               <p className="label text-accent">{item.meta}</p>
               <h3 className="mt-4 text-h2">{item.title}</h3>
-              <p className="measure mt-4 text-muted">{item.text}</p>
+              <dl className="hairlines mt-6 border-t border-rule">
+                {[
+                  { label: c.clientLabel, value: item.client },
+                  { label: c.problemLabel, value: item.problem },
+                  { label: c.builtLabel, value: item.built },
+                  { label: c.resultLabel, value: item.result },
+                  { label: c.stackLabel, value: item.stack, mono: true },
+                ]
+                  .filter((row) => row.value)
+                  .map((row) => (
+                    <div key={row.label} className="grid gap-1 py-4 sm:grid-cols-[7rem_1fr]">
+                      <dt className="label pt-1 text-muted">{row.label}</dt>
+                      <dd className={row.mono ? 'label text-ink' : 'measure text-muted'}>
+                        {row.value}
+                      </dd>
+                    </div>
+                  ))}
+              </dl>
+              <Testimonial testimonial={item.testimonial} className="mt-6" />
             </article>
           ))}
         </Reveal>
+
+        <ClientLogos label={w.clientsLabel} />
       </div>
     </section>
   );

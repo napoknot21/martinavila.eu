@@ -3,7 +3,9 @@ import { Approach } from '@/components/sections/Approach';
 import { CallToAction } from '@/components/sections/CallToAction';
 import { Domains } from '@/components/sections/Domains';
 import { Firm } from '@/components/sections/Firm';
+import { Founder } from '@/components/sections/Founder';
 import { Hero } from '@/components/sections/Hero';
+import { HowWeWork } from '@/components/sections/HowWeWork';
 import { SelectedWork } from '@/components/sections/SelectedWork';
 import { ServicesIndex } from '@/components/sections/ServicesIndex';
 import { Technologies } from '@/components/sections/Technologies';
@@ -54,6 +56,8 @@ export function HomePage({ locale }: { locale: Locale }) {
       <Approach locale={locale} />
       <Domains locale={locale} />
       <SelectedWork locale={locale} />
+      <Founder locale={locale} />
+      <HowWeWork locale={locale} />
       <Technologies locale={locale} />
       <CallToAction locale={locale} />
     </>

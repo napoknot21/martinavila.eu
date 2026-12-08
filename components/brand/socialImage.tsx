@@ -4,13 +4,15 @@ import { getContent } from '@/content';
 
 const t = getContent('en');
 
-export const dynamic = 'force-static';
-export const alt = 'Martin Avila Technologies';
-export const size = { width: 1200, height: 630 };
-export const contentType = 'image/png';
+export const SOCIAL_IMAGE_SIZE = { width: 1200, height: 630 };
 
-/** Open Graph / Twitter card: the logo on navy. */
-export default function OpenGraphImage() {
+/**
+ * Open Graph / Twitter card: the logo on navy, 1200 × 630 PNG. Served by the
+ * /opengraph-image and /twitter-image routes and referenced from lib/metadata.ts.
+ * (Route handlers rather than the file convention: at the app root, outside any
+ * layout, the file convention resolves without metadataBase and warns at build.)
+ */
+export function socialImage(): ImageResponse {
   return new ImageResponse(
     <div
       style={{
@@ -35,6 +37,6 @@ export default function OpenGraphImage() {
       </div>
       <div style={{ display: 'flex', height: 3, width: 160, background: '#1F4FA3' }} />
     </div>,
-    size,
+    SOCIAL_IMAGE_SIZE,
   );
 }

@@ -9,6 +9,7 @@ import { useGsap } from '@/lib/motion';
  * Scene 3, § 01: the statement brightens word by word with the scroll
  * (opacity 0.15 → 1, scrubbed from 75 % to 40 % of the viewport). Words
  * render at full opacity; the dimmed start state is only set by GSAP.
+ * The word spans carry the only copy of the text (no sr-only duplicate).
  * `background` receives the static contour pattern (a server component).
  */
 export function Firm({
@@ -54,9 +55,8 @@ export function Firm({
           {f.label}
         </h2>
         <p data-statement className="mt-10 max-w-[30ch] font-display text-h2 text-ink md:mt-14">
-          <span className="sr-only">{f.statement}</span>
           {words.map((word, i) => (
-            <span key={i} data-word aria-hidden="true">
+            <span key={i} data-word>
               {word}
               {i < words.length - 1 ? ' ' : ''}
             </span>

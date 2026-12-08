@@ -39,7 +39,8 @@ export function SiteDocument({ locale, children }: { locale: Locale; children: R
   return (
     // suppressHydrationWarning: the inline script sets data-loader before hydration.
     <html lang={locale} className={fontVariables} suppressHydrationWarning>
-      <body>
+      {/* id="top": target of the footer's "Back to top" link. */}
+      <body id="top">
         <script dangerouslySetInnerHTML={{ __html: LOADER_SCRIPT }} />
         <a href="#main" className="skip-link">
           {t.a11y.skipToContent}

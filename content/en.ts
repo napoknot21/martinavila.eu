@@ -38,6 +38,7 @@ export const en: Content = {
     backToTop: 'Back to top',
     linkedin: 'LinkedIn',
     github: 'GitHub',
+    email: 'Email',
     legal: { label: 'Legal notice', href: '/legal' },
     privacy: { label: 'Privacy policy', href: '/privacy' },
   },
@@ -46,6 +47,7 @@ export const en: Content = {
     title: 'Have a system to build?',
     lines: ['Have a system', 'to build?'],
     button: { label: 'Start a project', href: '/contact' },
+    bookCall: 'Book a 30-minute call',
   },
 
   home: {
@@ -62,14 +64,12 @@ export const en: Content = {
         'We design and build platforms, data systems, AI tools and websites for companies across Europe, in any industry.',
       primary: { label: 'Start a project', href: '/contact' },
       secondary: { label: 'Our services', href: '/services' },
-      surfaceAlt:
-        'Illustration: a slowly moving wireframe landscape, a function of two variables that turns into a contour map as you scroll.',
     },
     firm: {
       number: '§ 01',
       label: 'The firm',
       statement:
-        'Martin Avila Technologies is an engineering firm based in Dublin. We build reliable software for teams whose work depends on data, in finance, science, industry and beyond. Every system is designed with the rigour of a mathematician and the pragmatism of an engineer.',
+        'Martin Avila Technologies is an engineering firm based in Dublin. We build reliable software for teams whose work depends on data, in finance, science, industry and beyond. One example: a portfolio platform in daily use at a hedge fund, where key operations went from 10 seconds to under one.',
       facts: 'Dublin, Ireland · EU VAT registered · English · Français · Español',
     },
     services: {
@@ -89,7 +89,7 @@ export const en: Content = {
         },
         {
           title: 'Mathematics',
-          text: 'Models you can trust: probability, statistics and numerical methods behind every number we compute.',
+          text: 'Probability, statistics and numerical methods, backed by a double degree in mathematics and computer science, behind every number we compute.',
           detail: '∂u/∂t = Δu',
           detailLabel:
             'The heat equation: the partial derivative of u with respect to t equals the Laplacian of u',
@@ -98,7 +98,6 @@ export const en: Content = {
           title: 'Applied',
           text: 'Proven in very different worlds: a hedge fund, an ocean-science lab, an automotive AI team.',
           detail: 'FINANCE · SCIENCE · MOBILITY',
-          detailLabel: 'Finance, science, mobility',
         },
       ],
     },
@@ -146,6 +145,7 @@ export const en: Content = {
         stackLabel: 'Stack',
         stack:
           'Python · Polars · Pandas · PostgreSQL · Supabase · Streamlit · PyTorch · Ollama · Docker',
+        // TODO(Charly): testimonial: { quote, name, role, company }. A real, approved quote only.
         diagram: {
           title: 'Platform architecture',
           description:
@@ -160,17 +160,62 @@ export const en: Content = {
         {
           meta: 'Science · Ifremer',
           title: 'Kosmos',
-          text: 'Contributed to the full-stack development of an underwater data-logging platform with Ifremer and KonkArLab: JavaScript front end, Python back end, PostgreSQL.',
+          client: 'Ifremer · KonkArLab',
+          // TODO(Charly): problem: '…', the client's problem in one sentence.
+          built:
+            'Contributed to the full-stack development of an underwater data-logging platform, from the JavaScript front end to the Python back end and its PostgreSQL database.',
+          // TODO(Charly): result: '…', a measured outcome (figure), only if verifiable.
+          stack: 'JavaScript · Python · PostgreSQL',
+          // TODO(Charly): testimonial: { quote, name, role, company }. A real, approved quote only.
         },
         {
           meta: 'Mobility · Valeo',
           title: 'Simulation data labelling',
-          text: 'Built an interactive tool to review driving-simulation videos, label segments and generate training datasets for perception models (Python, OpenCV, Pandas).',
+          client: 'Valeo',
+          // TODO(Charly): problem: '…', the client's problem in one sentence.
+          built:
+            'An interactive tool to review driving-simulation videos, label segments and generate training datasets for perception models.',
+          // TODO(Charly): result: '…', a measured outcome (figure), only if verifiable.
+          stack: 'Python · OpenCV · Pandas',
+          // TODO(Charly): testimonial: { quote, name, role, company }. A real, approved quote only.
         },
+      ],
+      clientsLabel: 'Clients',
+    },
+    founder: {
+      number: '§ 06',
+      label: 'About',
+      bio: [
+        'Currently studying for an MSc in Computer Science at Trinity College Dublin, alongside an MSc in Mathematics at Sorbonne Université.',
+        'Passionate about mathematics, finance and computer science, and most of all about where the three meet.',
+        'Fun fact: watching Mr. Robot in high school, and even before, is what made me want to study computer science and mathematics.',
+      ],
+    },
+    process: {
+      number: '§ 07',
+      label: 'Working together',
+      title: 'How we work',
+      steps: [
+        { title: 'Discovery call', detail: 'Free, 30 minutes, to understand the problem.' },
+        {
+          title: 'Scoping',
+          detail: 'A written proposal: scope, timeline, fixed price or daily rate.',
+        },
+        {
+          title: 'Delivery',
+          detail: 'Weekly demos, then documentation and full code ownership at handover.',
+        },
+        { title: 'Follow-up', detail: 'Optional support once the system is in use.' },
+      ],
+      terms: [
+        'Fixed price or daily rate',
+        'NDA on request',
+        'Reply within one business day',
+        'EU VAT registered',
       ],
     },
     technologies: {
-      number: '§ 06',
+      number: '§ 08',
       label: 'Technologies',
       groups: [
         {
@@ -484,6 +529,7 @@ export const en: Content = {
     intro:
       "Tell us what you need to build. You'll get a clear answer within one business day, even if it's 'we're not the right fit'.",
     directLabel: 'Or reach me directly:',
+    emailLabel: 'Email',
     linkedinLabel: 'LinkedIn',
     githubLabel: 'GitHub',
     facts: ['Based in Dublin · Working across Europe', 'Reply within one business day'],

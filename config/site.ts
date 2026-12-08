@@ -22,9 +22,19 @@ export const site = {
   },
   linkedin: 'https://linkedin.com/in/napoknot21',
   github: 'https://github.com/napoknot21',
-  // No email address anywhere on the site: the contact form is the only channel,
-  // and its receiving address lives in the Formspree dashboard.
+  // The form's receiving address lives in the Formspree dashboard.
   formspreeId: process.env.NEXT_PUBLIC_FORMSPREE_ID ?? '',
+
+  // Values still to be provided. Empty means the related block is not rendered,
+  // so the production build stays clean while they are missing.
+  // TODO(Charly): public contact address, shown as a mailto: link on /contact and in the footer.
+  email: '',
+  // TODO(Charly): booking page (Cal.com, Calendly…) for the free 30-minute discovery call.
+  // Shown next to "Start a project" in the hero and on /contact.
+  bookingUrl: '',
+  // TODO(Charly): only logos you have written permission to show, files in public/logos/,
+  // e.g. { name: 'Heroics Capital', src: '/logos/heroics-capital.svg' }.
+  clientLogos: [] as { name: string; src: string }[],
 } as const;
 
 export type Site = typeof site;

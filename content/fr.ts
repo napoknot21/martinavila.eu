@@ -38,6 +38,7 @@ export const fr: Content = {
     backToTop: 'Haut de page',
     linkedin: 'LinkedIn',
     github: 'GitHub',
+    email: 'E-mail',
     legal: { label: 'Mentions légales', href: '/legal' },
     privacy: { label: 'Confidentialité', href: '/privacy' },
   },
@@ -46,6 +47,7 @@ export const fr: Content = {
     title: 'Un système à construire ?',
     lines: ['Un système', 'à construire ?'],
     button: { label: 'Démarrer un projet', href: '/contact' },
+    bookCall: 'Réserver un appel de 30 min',
   },
 
   home: {
@@ -62,14 +64,12 @@ export const fr: Content = {
         'Nous concevons et développons des plateformes, des systèmes de données, des outils d’IA et des sites web pour les entreprises de toute l’Europe, quel que soit leur secteur.',
       primary: { label: 'Démarrer un projet', href: '/contact' },
       secondary: { label: 'Nos services', href: '/services' },
-      surfaceAlt:
-        'Illustration : un paysage filaire qui bouge lentement, une fonction de deux variables qui devient une carte de courbes de niveau au défilement.',
     },
     firm: {
       number: '§ 01',
       label: 'L’entreprise',
       statement:
-        'Martin Avila Technologies est une société d’ingénierie basée à Dublin. Nous développons des logiciels fiables pour les équipes dont le travail dépend des données, en finance, en sciences, dans l’industrie et au-delà. Chaque système est conçu avec la rigueur d’un mathématicien et le pragmatisme d’un ingénieur.',
+        'Martin Avila Technologies est une société d’ingénierie basée à Dublin. Nous développons des logiciels fiables pour les équipes dont le travail dépend des données, en finance, en sciences, dans l’industrie et au-delà. Un exemple : une plateforme de portefeuille utilisée chaque jour dans un hedge fund, où les opérations clés sont passées de 10 secondes à moins d’une.',
       facts: 'Dublin, Irlande · TVA intracommunautaire · English · Français · Español',
     },
     services: {
@@ -89,7 +89,7 @@ export const fr: Content = {
         },
         {
           title: 'Mathématiques',
-          text: 'Des modèles fiables : probabilités, statistiques et méthodes numériques derrière chaque chiffre que nous calculons.',
+          text: 'Probabilités, statistiques et méthodes numériques, appuyées sur une double licence en mathématiques et informatique, derrière chaque chiffre que nous calculons.',
           detail: '∂u/∂t = Δu',
           detailLabel:
             'L’équation de la chaleur : la dérivée partielle de u par rapport à t est égale au laplacien de u',
@@ -98,7 +98,6 @@ export const fr: Content = {
           title: 'Applications',
           text: 'Éprouvé dans des mondes très différents : un hedge fund, un laboratoire d’océanographie, une équipe d’IA automobile.',
           detail: 'FINANCE · SCIENCES · MOBILITÉ',
-          detailLabel: 'Finance, sciences, mobilité',
         },
       ],
     },
@@ -146,6 +145,7 @@ export const fr: Content = {
         stackLabel: 'Stack',
         stack:
           'Python · Polars · Pandas · PostgreSQL · Supabase · Streamlit · PyTorch · Ollama · Docker',
+        // TODO(Charly): testimonial: { quote, name, role, company }. A real, approved quote only.
         diagram: {
           title: 'Architecture de la plateforme',
           description:
@@ -160,17 +160,67 @@ export const fr: Content = {
         {
           meta: 'Sciences · Ifremer',
           title: 'Kosmos',
-          text: 'Contribution au développement full-stack d’une plateforme d’enregistrement de données sous-marines avec l’Ifremer et KonkArLab : front end en JavaScript, back end en Python, PostgreSQL.',
+          client: 'Ifremer · KonkArLab',
+          // TODO(Charly): problem: '…', the client's problem in one sentence.
+          built:
+            'Contribution au développement full-stack d’une plateforme d’enregistrement de données sous-marines, du front end en JavaScript au back end en Python et sa base PostgreSQL.',
+          // TODO(Charly): result: '…', a measured outcome (figure), only if verifiable.
+          stack: 'JavaScript · Python · PostgreSQL',
+          // TODO(Charly): testimonial: { quote, name, role, company }. A real, approved quote only.
         },
         {
           meta: 'Mobilité · Valeo',
           title: 'Annotation de données de simulation',
-          text: 'Un outil interactif pour revoir des vidéos de simulation de conduite, annoter des séquences et générer des jeux de données d’entraînement pour des modèles de perception (Python, OpenCV, Pandas).',
+          client: 'Valeo',
+          // TODO(Charly): problem: '…', the client's problem in one sentence.
+          built:
+            'Un outil interactif pour revoir des vidéos de simulation de conduite, annoter des séquences et générer des jeux de données d’entraînement pour des modèles de perception.',
+          // TODO(Charly): result: '…', a measured outcome (figure), only if verifiable.
+          stack: 'Python · OpenCV · Pandas',
+          // TODO(Charly): testimonial: { quote, name, role, company }. A real, approved quote only.
         },
+      ],
+      clientsLabel: 'Clients',
+    },
+    founder: {
+      number: '§ 06',
+      label: 'À propos',
+      bio: [
+        'Actuellement en MSc d’informatique au Trinity College Dublin, en parallèle d’un master de mathématiques à Sorbonne Université.',
+        'Passionné de mathématiques, de finance et d’informatique, et surtout de ce qui se passe là où les trois se rejoignent.',
+        'Anecdote : c’est la série Mr. Robot, regardée au lycée et même avant, qui m’a donné envie d’étudier l’informatique et les mathématiques.',
+      ],
+    },
+    process: {
+      number: '§ 07',
+      label: 'Collaboration',
+      title: 'Comment nous travaillons',
+      steps: [
+        {
+          title: 'Appel de découverte',
+          detail: 'Gratuit, 30 minutes, pour comprendre le problème.',
+        },
+        {
+          title: 'Cadrage',
+          detail:
+            'Une proposition écrite : périmètre, calendrier, prix forfaitaire ou taux journalier.',
+        },
+        {
+          title: 'Livraison',
+          detail:
+            'Démonstrations hebdomadaires, puis documentation et propriété complète du code à la passation.',
+        },
+        { title: 'Suivi', detail: 'Support en option une fois le système en service.' },
+      ],
+      terms: [
+        'Forfait ou taux journalier',
+        'NDA sur demande',
+        'Réponse sous un jour ouvré',
+        'Assujettie à la TVA UE',
       ],
     },
     technologies: {
-      number: '§ 06',
+      number: '§ 08',
       label: 'Technologies',
       groups: [
         {
@@ -499,6 +549,7 @@ export const fr: Content = {
     intro:
       'Dites-nous ce que vous devez construire. Vous recevrez une réponse claire sous un jour ouvré, même si c’est « nous ne sommes pas les bons interlocuteurs ».',
     directLabel: 'Ou écrivez-moi directement :',
+    emailLabel: 'E-mail',
     linkedinLabel: 'LinkedIn',
     githubLabel: 'GitHub',
     facts: ['Basée à Dublin · Active dans toute l’Europe', 'Réponse sous un jour ouvré'],

@@ -40,6 +40,17 @@ export function Footer({ locale }: { locale: Locale }) {
         </nav>
 
         <div className="col-span-6 md:col-span-3">
+          {site.email && (
+            <p className="mb-3">
+              <a
+                href={`mailto:${site.email}`}
+                className="break-all text-white transition-colors hover:text-sky"
+              >
+                <span className="sr-only">{t.footer.email}: </span>
+                {site.email}
+              </a>
+            </p>
+          )}
           <ul className="space-y-3" aria-label={t.footer.elsewhereLabel}>
             {elsewhere.map((l) => (
               <li key={l.href}>

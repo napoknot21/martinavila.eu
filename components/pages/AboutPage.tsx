@@ -65,20 +65,27 @@ export function AboutPage({ locale }: { locale: Locale }) {
             <p className="label mt-4 text-sky">{a.role}</p>
             <p className="mt-6 max-w-[28ch] font-display text-h2 text-white italic">{a.motto}</p>
             <p className="label mt-6 text-sky">{a.route}</p>
-            <p className="mt-6">
-              <a
-                href={site.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 text-white underline decoration-sky/60 underline-offset-4 hover:decoration-white"
-              >
-                {a.linkedin}
-                <span aria-hidden="true" className="text-sky">
-                  ↗
-                </span>
-                <span className="sr-only">{t.a11y.externalLink}</span>
-              </a>
-            </p>
+            <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
+              {[
+                { label: a.linkedin, href: site.linkedin },
+                { label: t.footer.github, href: site.github },
+              ].map((l) => (
+                <li key={l.href}>
+                  <a
+                    href={l.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-2 text-white underline decoration-sky/60 underline-offset-4 hover:decoration-white"
+                  >
+                    {l.label}
+                    <span aria-hidden="true" className="text-sky">
+                      ↗
+                    </span>
+                    <span className="sr-only">{t.a11y.externalLink}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 

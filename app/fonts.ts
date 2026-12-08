@@ -1,4 +1,9 @@
-import { IBM_Plex_Sans, JetBrains_Mono, Libre_Caslon_Display, Libre_Caslon_Text } from 'next/font/google';
+import {
+  IBM_Plex_Sans,
+  JetBrains_Mono,
+  Libre_Caslon_Display,
+  Libre_Caslon_Text,
+} from 'next/font/google';
 
 /**
  * Display: headings and statements. 400, 400 italic, 700.

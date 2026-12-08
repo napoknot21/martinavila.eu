@@ -26,16 +26,17 @@ function Arrow() {
 
 /**
  * /contact. The visitor came to write: the form is the main channel, nothing
- * moves except one 400 ms fade of the two columns. No email address and no
- * phone number on this page (anti-spam); the legal notice carries the address
- * required by law.
+ * moves except one 400 ms fade of the two columns. The email address and the
+ * booking link appear only once set in config/site.ts. No phone number; the
+ * legal notice carries the address required by law.
  */
 export function ContactPage({ locale }: { locale: Locale }) {
   const t = getContent(locale);
   const c = t.contact;
   const links = [
-    { label: c.linkedinLabel, href: site.linkedin },
-    { label: c.githubLabel, href: site.github },
+    ...(site.email ? [{ label: site.email, href: `mailto:${site.email}`, external: false }] : []),
+    { label: c.linkedinLabel, href: site.linkedin, external: true },
+    { label: c.githubLabel, href: site.github, external: true },
   ];
 
   return (
@@ -57,19 +58,34 @@ export function ContactPage({ locale }: { locale: Locale }) {
               <li key={l.href}>
                 <a
                   href={l.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="direct-link group flex items-center justify-between gap-4 py-4 font-title text-[1.75rem] leading-tight text-ink hover:text-accent"
+                  {...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  className="direct-link group flex items-center justify-between gap-4 py-4 font-title text-[1.75rem] leading-tight break-all text-ink hover:text-accent"
                 >
                   <span>
+                    {!l.external && <span className="sr-only">{c.emailLabel}: </span>}
                     {l.label}
-                    <span className="sr-only"> {t.a11y.externalLink}</span>
+                    {l.external && <span className="sr-only"> {t.a11y.externalLink}</span>}
                   </span>
                   <Arrow />
                 </a>
               </li>
             ))}
           </ul>
+
+          {site.bookingUrl && (
+            <p className="mt-8">
+              <a
+                href={site.bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline min-h-12 px-7"
+              >
+                {t.cta.bookCall}
+                <span aria-hidden="true">↗</span>
+                <span className="sr-only"> {t.a11y.externalLink}</span>
+              </a>
+            </p>
+          )}
 
           <ul className="mt-8 space-y-1.5">
             {c.facts.map((fact) => (

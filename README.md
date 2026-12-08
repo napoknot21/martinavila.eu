@@ -41,7 +41,15 @@ Every private or deployment-specific value lives in [`config/site.ts`](config/si
 
 `npm run build` runs [`scripts/check-placeholders.ts`](scripts/check-placeholders.ts) first and stops with the list of placeholders still present.
 
-**No email address** is published anywhere on the site, the legal notice included: contact goes through the form, whose receiving address is set in the Formspree dashboard.
+**Optional values, hidden while empty.** These keys in `config/site.ts` are marked `TODO(Charly)`. While they are empty, the related block is simply not rendered, so the production build still passes:
+
+| Key            | Shown on                                                   |
+| -------------- | ---------------------------------------------------------- |
+| `email`        | `mailto:` link on /contact and in the footer               |
+| `bookingUrl`   | "Book a 30-minute call" button in the hero and on /contact |
+| `clientLogos`  | Logo strip under Selected work (approved logos only)       |
+
+Per-language copy that is also optional lives in the content files (`home.founder.bio`, `problem` / `result` / `testimonial` of each case study). Testimonials render only with a real quote. `grep -rn "TODO(Charly)" config content` lists everything still missing.
 
 **Contact form anti-spam.** A hidden honeypot field, a 3-second minimum between the form appearing and submit (faster submissions are dropped silently), and Formspree's own spam filtering.
 

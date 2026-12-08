@@ -12,6 +12,27 @@ export interface Link {
   href: string;
 }
 
+/** A client quote. Only real, approved quotes; nothing renders without one. */
+export interface Testimonial {
+  quote: string;
+  name: string;
+  role: string;
+  company: string;
+}
+
+/** A short case study, same structure as the featured one. */
+export interface CaseStudy {
+  meta: string;
+  title: string;
+  client: string;
+  /** Optional rows are hidden while empty. */
+  problem?: string;
+  built: string;
+  result?: string;
+  stack: string;
+  testimonial?: Testimonial;
+}
+
 export interface PageMeta {
   title: string;
   description: string;
@@ -107,6 +128,7 @@ export interface Content {
     backToTop: string;
     linkedin: string;
     github: string;
+    email: string;
     legal: Link;
     privacy: Link;
   };
@@ -115,6 +137,8 @@ export interface Content {
     /** The same title split into the lines that rise in. */
     lines: string[];
     button: Link;
+    /** Booking button label; shown only when `site.bookingUrl` is set. */
+    bookCall: string;
   };
   home: {
     meta: PageMeta;
@@ -126,7 +150,6 @@ export interface Content {
       subtitle: string;
       primary: Link;
       secondary: Link;
-      surfaceAlt: string;
     };
     firm: {
       number: string;
@@ -142,7 +165,8 @@ export interface Content {
     approach: {
       number: string;
       label: string;
-      columns: { title: string; text: string; detail: string; detailLabel: string }[];
+      /** `detailLabel`: spoken form of `detail`, only when it differs (e.g. a formula). */
+      columns: { title: string; text: string; detail: string; detailLabel?: string }[];
     };
     domains: {
       number: string;
@@ -167,6 +191,7 @@ export interface Content {
         resultCaption: string;
         stackLabel: string;
         stack: string;
+        testimonial?: Testimonial;
         diagram: {
           title: string;
           description: string;
@@ -176,7 +201,22 @@ export interface Content {
           llm: string;
         };
       };
-      others: { meta: string; title: string; text: string }[];
+      others: CaseStudy[];
+      /** Heading of the client logo strip (shown only with approved logos). */
+      clientsLabel: string;
+    };
+    founder: {
+      number: string;
+      label: string;
+      /** 2–3 short lines; the paragraph is hidden while empty. */
+      bio: string[];
+    };
+    process: {
+      number: string;
+      label: string;
+      title: string;
+      steps: { title: string; detail: string }[];
+      terms: string[];
     };
     technologies: {
       number: string;
@@ -237,6 +277,7 @@ export interface Content {
     title: string;
     intro: string;
     directLabel: string;
+    emailLabel: string;
     linkedinLabel: string;
     githubLabel: string;
     /** Mono lines under the links. */

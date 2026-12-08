@@ -40,12 +40,20 @@ export function Technologies({ locale }: { locale: Locale }) {
                           <use href={`${TECH_SPRITE_URL}#${techSymbolId(item.slug ?? '')}`} />
                         </svg>
                       ) : (
-                        <span
+                        // No logo available (e.g. Java): a neutral code glyph, so the name is not shown twice.
+                        <svg
+                          viewBox="0 0 24 24"
+                          className="h-7 w-7 opacity-60 transition-opacity duration-300 group-hover:opacity-100"
                           aria-hidden="true"
-                          className="flex h-7 items-center font-mono text-[13px] font-medium opacity-60 transition-opacity duration-300 group-hover:opacity-100"
+                          focusable="false"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.75"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
                         >
-                          {item.name}
-                        </span>
+                          <path d="M8 7 3 12l5 5M16 7l5 5-5 5M14 4l-4 16" />
+                        </svg>
                       )}
                       <span className="text-[0.8125rem] text-muted">{item.name}</span>
                     </li>
